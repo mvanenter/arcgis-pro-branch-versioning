@@ -1,0 +1,11 @@
+# Migration runbook
+
+1. Inventory the feature classes, relationship classes, domains, attachments, editor tracking, integrations, version owners and outstanding traditional edits. Assign a data owner, publisher, pilot editors and reviewer. Agree which workflows will move together.
+2. Use a separate pilot enterprise geodatabase or new owner schema. Copy a consistent, approved baseline and its dependent objects. Preserve GlobalIDs where relationships or integrations depend on them. Compare feature counts, IDs, domains, attachments and sample geometries with the source. Keep the traditional workspace available through validation.
+3. In ArcGIS Pro, connect as dataset owner. Configure the enterprise connection for branch versioning. Check the release-specific registration requirements, including GlobalIDs and UTC editor tracking. Use Register As Versioned on eligible target datasets. Keep related datasets together. Traditional named versions require their own close-out plan.
+4. Register the database with the federated server. Publish a web feature layer referencing registered data with editing and Version Management enabled. Run the sharing analyser and resolve errors. Set Default access and portal roles so the reviewer can post and editors can work in named versions.
+5. Open the published layer as an editor. Create a named version, save a change, close the edit session and verify that Default still contains the original value. Have the reviewer complete the exercise in editing.md and check the service again as a read-only user.
+6. Before cutover, agree a write freeze, settle outstanding traditional edits with their owners and synchronise the final changes. Validate again and redirect the pilot editors. If acceptance fails, pause branch edits, account for every pilot change and restore the agreed editing endpoint. Assign ownership for any edits that need replay.
+7. Pair each team lead with an editor for the conflict exercise. Have the editor explain which version they changed, who can post and where the decision was recorded. Track sign-off per workflow.
+
+[Esri branch versioning](https://pro.arcgis.com/en/pro-app/latest/help/data/geodatabases/overview/branch-version-scenarios.htm)
